@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindEase - AI Counselor</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <div class="app-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <i class="fa-solid fa-brain logo-icon"></i>
+                <h1 class="logo-text">Mind<span>Ease</span></h1>
+            </div>
+
+            <div class="menu-section">
+                <h3><i class="fa-regular fa-message"></i> Recent Chats</h3>
+                <ul class="chat-history">
+                    <li class="active">Current Session</li>
+                    <li>Managing Anxiety</li>
+                    <li>Sleeplessness</li>
+                    <li>Stress Coping</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="settingsBtn" class="glass-btn">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <div class="user-info">
+                    <div class="avatar ai-avatar-header">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="info">
+                        <h2>MindEase AI</h2>
+                        <span class="status"><span class="dot"></span> Online & Ready</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="chat-box" id="chatBox">
+                <!-- Welcome Message -->
+                <div class="message ai">
+                    <div class="avatar ai-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="msg-content glass-panel">
+                        <p>Hello! I'm your MindEase counselor. I'm here to listen, support, and help you navigate any thoughts or feelings you'd like to share. How can I help you today?</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area glass-panel">
+                <textarea id="userInput" rows="1" placeholder="Type your message here..." autofocus></textarea>
+                <button id="sendBtn" class="send-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-btn">&times;</span>
+            <h2>API Settings</h2>
+            <p>To use MindEase, please enter your free Google Gemini API Key.</p>
+            <p class="small-text">Get yours at <a href="https://aistudio.google.com/" target="_blank">aistudio.google.com</a></p>
+            <input type="password" id="apiKeyInput" placeholder="Paste your API Key here..." />
+            <button id="saveApiKeyBtn" class="glass-btn primary">Save Key</button>
+        </div>
+    </div>
+
+    <script src="script.js?v=5"></script>
+</body>
+</html>
